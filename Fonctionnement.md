@@ -1,8 +1,15 @@
 Rentrons maintenant dans les détails techniques du projet. 
 
-Une difficulté majeure du travail de développeur est de reprendre un code existant. De nombreux programmes suivent une structure anarchique qui empêche une collaboration efficace de plusieurs développeurs pour les améliorer et les maintenir sur le long terme. C'est une des raisons pour laquelle des structures spécifiques ont été créées et notre application todo-list respecte une _design pattern_ largement répandue: l'architecture MVC. (**Model - View - Controller**) Cela nous a permis d'en comprendre le fonctionnement rapidement et faciliter la correction des bugs puis la mise en place de tests avec Jasmine. 
+Une difficulté majeure du travail de développeur est de reprendre un code existant. De nombreux programmes suivent une structure anarchique qui empêche une collaboration efficace de plusieurs développeurs pour les améliorer et les maintenir sur le long terme. C'est une des raisons pour laquelle des structures spécifiques ont été créées et notre application todo-list respecte une _design pattern_ largement répandue: l'architecture MVC. (**Modèle - Vue - Controlleur**) Cela nous a permis d'en comprendre le fonctionnement rapidement et faciliter la correction des bugs puis la mise en place de tests avec Jasmine. 
 
-Essayons de comprendre cette architecture. Tout d'abord, la partie de l'application _View_ a accès au DOM et s'occupe de tout le rendu visuel. Les évènements provoqués par l'utilisateur comme les cliques ou la presse de certaines touches du clavier sont également enregistrés dans le _View_ puis redistribués dans les autres parties de l'application pour transmettre l'information.  Par exemple lorsqu'un utilisateur entre une nouvelle tâche dans l'input en haut de la liste, le _View_ va notifier le _Controller_ avec un évènement qui va à son tour modifier le Model_.  
+Essayons de comprendre cette architecture. 
+
+* Tout d'abord, la partie de l'application _Vue_ a accès au DOM et s'occupe de tout le rendu visuel. Les évènements provoqués par l'utilisateur comme les cliques ou la presse de certaines touches du clavier sont enregistrés dans le _View_ puis redistribués dans les autres parties de l'application pour transmettre l'information.  Par exemple lorsqu'un utilisateur entre une nouvelle tâche dans l'input en haut de la liste, le _Vue_ va notifier le _Controlleur_ avec un évènement qui va à son tour modifier le Modèle_. 
+
+
+* Le _Modèle_ est l'endroit ou toutes les données sont stockées. Il peut communiquer avec une BDD ou d'autres espaces de stockage comme le localStorage du navigateur. Dans notre application il contient la liste des tâches et un certains nombre de méthodes pour agir dessus, comme des filtres pour montrer les tâches actives ou complétées. 
+
+
 
 
 
