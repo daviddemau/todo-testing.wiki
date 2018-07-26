@@ -6,8 +6,11 @@ Essayons de comprendre cette architecture.
 
 * Tout d'abord, la partie de l'application _Vue_ a accès au DOM et s'occupe de tout le rendu visuel. Les évènements provoqués par l'utilisateur comme les cliques ou la presse de certaines touches du clavier sont enregistrés dans le _View_ puis redistribués dans les autres parties de l'application pour transmettre l'information.  Par exemple lorsqu'un utilisateur entre une nouvelle tâche dans l'input en haut de la liste, le _Vue_ va notifier le _Controlleur_ avec un évènement qui va à son tour modifier le Modèle_. 
 
-
 * Le _Modèle_ est l'endroit ou toutes les données sont stockées. Il peut communiquer avec une BDD ou d'autres espaces de stockage comme le localStorage du navigateur. Dans notre application il contient la liste des tâches et un certains nombre de méthodes pour agir dessus, comme des filtres pour montrer les tâches actives ou complétées. 
+
+* Le _Controlleur_ est le chef d'orchestre qui gère la transition des informations entre le _Modèle_ et le _Vue_. Prenons l'exemple de la création d'une tâche. Quand l'utilisateur appuie sur la touche 'Entrée' dans le champs d'ajout de tâches, cet évènement est envoyé vers le _Controlleur_, qui va modifier le Modèle en ajoutant une tâche à ce dernier.
+
+
 
 
 
