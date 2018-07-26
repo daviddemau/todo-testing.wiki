@@ -1,10 +1,8 @@
 Rentrons maintenant dans les détails techniques du projet. 
 
-Un problème rencontré régulièrement par les développeurs est de reprendre le code d'un autre développeur. C'est une des raisons pour laquelle de nombreux programme suivent des structures spécifiques que l'on pourra reconnaitre et exploiter plus facilement, c'est le cas de notre application todo-list qui respecte une _design pattern_ largement répandue. 
+Un problème rencontré régulièrement est de reprendre le code d'un autre développeur, pour l'améliorer, corriger des bugs, réaliser des tests ou autre. C'est une des raisons pour laquelle de nombreux programme suivent des structures spécifiques que l'on pourra reconnaitre et exploiter plus facilement, c'est le cas de notre application todo-list qui respecte une _design pattern_ largement répandue. 
 
-Ce programme fonctionne avec une architecture MVC. (**Modèle - Vue - Controlleur**) 
-
-
+Ce programme respecte l'architecture MVC, (**Modèle - Vue - Controlleur**) ce qui nous a permis d'en comprendre le fonctionnement pour faciliter la correction de bugs et la mise en place de tests avec Jasmine par la suite. 
 
 
-Les tests
+
