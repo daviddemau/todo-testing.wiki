@@ -1,5 +1,7 @@
 Rentrons maintenant dans les détails techniques du projet. 
 
+L'application est codée en HTML/CSS et JavaScript. 
+
 Une difficulté majeure du travail de développeur est de reprendre un code existant. De nombreux programmes suivent une structure anarchique qui empêche une collaboration efficace de plusieurs développeurs pour les améliorer et les maintenir sur le long terme. C'est une des raisons pour laquelle des structures spécifiques ont été créées et notre application todo-list respecte une _design pattern_ largement répandue: l'architecture MVC. (**Modèle - Vue - Controlleur**) Cela nous a permis d'en comprendre le fonctionnement rapidement et faciliter la correction des bugs puis la mise en place de tests avec Jasmine. 
 
 Essayons de comprendre cette architecture. 
@@ -8,7 +10,22 @@ Essayons de comprendre cette architecture.
 
 * Le _Modèle_ est l'endroit ou toutes les données sont stockées. Il peut communiquer avec une BDD ou d'autres espaces de stockage comme le localStorage du navigateur. Dans notre application il contient la liste des tâches et un certains nombre de méthodes pour agir dessus, comme des filtres pour montrer les tâches actives ou complétées. 
 
-* Le _Controlleur_ est le chef d'orchestre qui gère la transition des informations entre le _Modèle_ et le _Vue_. Prenons l'exemple de la création d'une tâche. Quand l'utilisateur appuie sur la touche 'Entrée' dans le champs d'ajout de tâches, cet évènement est envoyé vers le _Controlleur_, qui va modifier le Modèle en ajoutant une tâche à ce dernier.
+* Le _Controlleur_ gère la transition des informations entre le _Modèle_ et le _Vue_. Prenons l'exemple de la création d'une tâche. Quand l'utilisateur appuie sur la touche 'Entrée' dans le champs d'ajout de tâches, cet évènement est envoyé vers le _Controlleur_ qui va modifier le _Modèle_ en ajoutant une tâche à ce dernier. Le _Controlleur_ se charge également de commander le _Vue_ de vider le champs d'ajout de tâche. C'est un bel exemple du rôle de chef d'orchestre du _Controlleur_.  Voici la méthode 'addItem' du _Controlleur_ appelée lors de l'évènement d'ajout d'une tâche: 
+
+```
+	Controller.prototype.addItem = function (title) {
+		var self = this;
+
+		if (title.trim() === '') {
+			return;
+		}
+
+		self.model.create(title, function () {
+			self.view.render('clearNewTodo');
+			self._filter(true);
+		});
+	};
+```
 
 
 
