@@ -28,7 +28,7 @@ Essayons de comprendre cette architecture.
 ```
 
 
-### Ajout de tests unitaires
+### La rédaction des tests unitaires
 
 Nous avons fait appel à la bibliothèque de tests Jasmine pour s'assurer du bon fonctionnement de l'application et éviter les bugs présents ou futurs. Les tests sont rédigés en JavaScript et sont contenus dans le fichier 'ControllerSpec.js'. Il suffit d'ouvrir SpecRunner.html dans un navigateur pour avoir accès aux résultats des tests. 
 
