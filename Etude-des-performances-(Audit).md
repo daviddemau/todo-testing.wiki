@@ -34,7 +34,7 @@ Le test de performance dans la console de Google nous permet d’analyser les pe
 ### Recommendations si l’on voulait développer notre application todo-list
 
 **Images**
-* Tout d’abord, nous n’aurons pas besoin de ces nombreuses images. (plus de 20 fichiers png) Surtout que ces dernières peuvent souvent être remplacées par du code HTML et CSS. On pense à tous les boutons et surtout à ce fond d’écran texture.png. Si on devait absolument intégrer des images, on pourrait s’arranger pour utiliser uniquement le format SVG. Certains plugins comme Tinypng permettent une meilleure optimisation. 
+* Tout d’abord, nous n’aurons pas besoin de ces nombreuses images. (plus de 20 fichiers png) Surtout que ces dernières peuvent souvent être remplacées par du code HTML et CSS. On pense à tous les boutons et surtout à ce fond d’écran texture.png. Si on devait absolument intégrer des images, on pourrait s’arranger pour utiliser uniquement le format SVG. On pourrait utiliser un compresseur comme [Imagecompressor](https://imagecompressor.com/) pour les images les plus lourdes. 
 
 **Interface** 
 * Selon moi, le but d’une application todo-list est de se concentrer sur sa liste de choses à faire en évitant les distractions extérieures. Pour cela, je propose de ne pas mettre en place les fonctionnalités de liaison avec les réseaux sociaux. Les liens externes dans le footer sont autant de distractions supprimables également. Ces améliorations seraient bénéfiques à l’expérience utilisateur avec une vitesse de chargement plus importante ainsi qu’une interface plus ‘propre’. 
