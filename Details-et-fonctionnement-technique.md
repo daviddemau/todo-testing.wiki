@@ -1,16 +1,18 @@
-Rentrons maintenant dans les détails techniques du projet. 
+Entrons maintenant dans les détails techniques du projet. 
 
 ### Description du fonctionnement général de l'application
 
-Une difficulté majeure dans le travail d'un développeur est de reprendre un code existant. De nombreux programmes suivent une structure anarchique qui rend leur maintenance compliquée sur le long terme. C'est une des raisons pour laquelle des frameworks spécifiques ont été élaborés et notre application todo-list respecte un _design pattern_ répandu: l'achitecture MVC. (**Model - View - Controller**) Cela nous a permis d'en comprendre le fonctionnement rapidement et faciliter la correction des bugs puis la mise en place des tests unitaires.  
+Une difficulté majeure dans le travail d'un développeur est de reprendre un code existant. De nombreux programmes suivent une structure anarchique qui rend leur maintenance compliquée sur le long terme. C'est une des raisons pour laquelle des frameworks spécifiques ont été élaborés. Notre application respecte par exemple l'architecture MVC. (**Model - View - Controller**) Cela nous a permis d'en comprendre le fonctionnement rapidement, de faciliter la correction des bugs et d'assurer une maintenance avec l'introduction de tests unitaires. 
 
-Essayons de comprendre cette architecture et surtout comment elle est utilisée dans notre application. 
+Essayons de comprendre cette architecture et son mode d'application dans notre programme. 
 
-* Tout d'abord, la partie de l'application _View_ a accès au DOM et s'occupe de tout le rendu visuel. Les évènements provoqués par l'utilisateur comme les cliques ou la presse de certaines touches du clavier sont enregistrés dans le _View_ puis redistribués dans les autres parties de l'application pour transmettre l'information.  Par exemple lorsqu'un utilisateur entre une nouvelle tâche dans l'input en haut de la liste, le _View_ va notifier le _Controller_ avec un évènement qui va à son tour modifier le _Model_. 
+* Tout d'abord, le _View_ a accès au DOM et s'occupe de tout le rendu visuel. Les évènements provoqués par l'utilisateur comme les clics ou la presse de certaines touches du clavier sont enregistrés dans le _View_ puis redistribués dans les autres parties de l'application pour transmettre l'information.  Par exemple lorsqu'un utilisateur entre une nouvelle tâche dans l'input en haut de la liste, le _View_ va notifier le _Controller_ avec un évènement qui va à son tour modifier le _Model_. 
 
-* Le _Model_ est l'endroit ou toutes les données sont stockées. Il peut communiquer avec une BDD ou d'autres espaces de stockage comme le localStorage du navigateur. Dans notre application il contient la liste des tâches et un certains nombre de méthodes pour agir dessus, comme des filtres pour montrer les tâches actives ou complétées. 
+* Le _Model_ est l'endroit où toutes les données sont stockées. Il peut communiquer avec une BDD ou d'autres espaces de stockage comme le localStorage du navigateur. Dans notre application il contient la liste des tâches et un certain nombre de méthodes comme des filtres pour afficher le status des tâches. (complétées/actives) 
 
-* Le _Controller_ gère la transition des informations entre le _Model_ et le _View_. Prenons l'exemple de la création d'une tâche. Quand l'utilisateur appuie sur la touche 'Entrée' dans le champs d'ajout de tâches, cet évènement est envoyé vers le _Controller_ qui va modifier le _Model_ en ajoutant une tâche à ce dernier. Il se charge également de commander le _View_ de vider le champs d'ajout de tâche. C'est un bel exemple du rôle de chef d'orchestre du _Controller_.  Voici la méthode 'addItem' du _Controller_ appelée lors de l'évènement d'ajout d'une tâche: 
+* Le _Controller_ gère la transition des informations entre le _Model_ et le _View_. Prenons l'exemple de la fonction de création d'une tâche. Quand l'utilisateur appuie sur la touche 'Entrée' dans le _View_, un évènement est envoyé vers le _Controller_ qui va ensuite modifier le _Model_ en ajoutant une tâche à ce dernier. Il se charge également d'indiquer au _View_ de vider le champs d'ajout de tâche. Ceci est un bel exemple du rôle de chef d'orchestre du _Controller_.  
+
+Voici la méthode 'addItem' du _Controller_ pour illustrer le propos ci-dessus:  
 
 ```
 	Controller.prototype.addItem = function (title) {
