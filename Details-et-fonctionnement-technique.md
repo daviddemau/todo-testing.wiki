@@ -32,7 +32,7 @@ Voici la méthode 'addItem' du _Controller_ pour illustrer le propos ci-dessus:
 
 ### Le principe des tests unitaires
 
-Nous avons fait appel à la bibliothèque de tests Jasmine pour s'assurer du bon fonctionnement de l'application et éviter les bugs présents ou futurs. Les tests sont rédigés en JavaScript et sont contenus dans le fichier 'ControllerSpec.js'. Il suffit d'ouvrir SpecRunner.html dans un navigateur pour avoir accès aux résultats des tests. 
+Nous avons fait appel à la bibliothèque de tests Jasmine pour s'assurer du bon fonctionnement de l'application et éviter les bugs présents ou futurs. Les tests sont rédigés en JavaScript et contenus dans le fichier 'ControllerSpec.js'. Il suffit d'ouvrir 'SpecRunner.html' dans un navigateur pour avoir accès aux résultats des tests. 
 
 La rédaction des tests est facilitée par la syntaxe claire de Jasmine expliquée en détail dans [la documentation officielle](https://jasmine.github.io/tutorials/your_first_suite). 
 
@@ -61,9 +61,9 @@ Prenons l'exemple du test suivant:
 		});
 ```
 
-Le nom de ce test ou 'spec' est: 'should add a new todo to the view'. Il doit donc vérifier que le _View_ prenne bien en compte l'ajout d'une nouvelle tâche. Pour cela, on va introduire un nouveau _Model_ et _View_ vide, puis ajouter une tâche dans chacun de ces éléments. Lorsque la méthode 'view.render' est appelée, elle doit contenir la nouvelle tâche uniquement. Le résultat attendu par le test est introduit par la méthode 'expect'. 
+Le nom de ce test ou 'spec' est: 'should add a new todo to the view'. Il doit donc vérifier que le _View_ prenne bien en compte l'ajout d'une nouvelle tâche. Pour cela, on va introduire un nouveau _Model_ et _View_ vides, puis appeler la méthode d'ajout d'une tâche dans le _Model_. Le _View_ reçoit l'évènement 'newTodo' qui permet l'ajout de cette tâche dans ce dernier. Le résultat attendu par le test est introduit par la méthode 'expect'. 
 
-Voila comment fonctionne un test unitaire. Nous en avons créé pour les fonctionnalités à tester pour assurer le bon fonctionnement de l'application. De nouveaux tests doivent être ajoutés régulièrement, souvent en même temps que le développement de nouvelles fonctionnalités. 
+Voila comment fonctionne un test unitaire. Ils permettent d'assurer le bon fonctionnement de l'application. De nouveaux tests doivent être ajoutés régulièrement et surtout lorsque de nouvelles fonctionnalités sont ajoutées. 
 
 
 
